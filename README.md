@@ -14,7 +14,7 @@ Ubuntu Pure GNOME ships `ubuntu-pure-gnome-tinhmenhdo`, a Debian metapackage tha
 - **Apps.** `snapd` and its desktop integration packages are removed. GNOME Software with the Flatpak plugin handles apps, and the Flathub remote is added system wide.
 - **Vietnamese input.** Fcitx5 starts at login with [SKey](https://github.com/collyn/skey) (`fcitx5-skey`), the input engine written by [Nguyễn Tiến Huy (collyn)](https://github.com/collyn). SKey supports Telex and VNI on Wayland and X11, and avoids the dropped letters and stray underlines that other engines often cause in Chrome and Electron apps such as VS Code, Discord and Slack. The package runs `skey-setup -y` for every desktop user during installation.
 - **Shell.** Zsh becomes the login shell for existing and new users, with Oh My Zsh, the Git and history-substring-search plugins, `zsh-autosuggestions`, `zsh-syntax-highlighting`, and a history shared between terminals.
-- **Remote access.** [PhoLink](https://github.com/VoidThrum/pholink) lets you control the computer from a browser on the same LAN or VPN, with no account or server. No device can take control until you pair it from the PhoLink window and approve it on the computer. Tailscale and RustDesk are also installed.
+- **Remote access.** [RemoteLine](https://github.com/VoidThrum/remoteline) lets you control the computer from a browser on the same LAN or VPN, with no account or server. No device can take control until you pair it from the RemoteLine window and approve it on the computer. Tailscale and RustDesk are also installed.
 - **Extra software.** Google Chrome Stable, 7-Zip, unzip, File Roller, the Noto fonts and the GNOME Extensions app.
 
 The package uses only declarative `Conflicts` and `Breaks`. It adds no PPAs, does not call APT from its scripts, and does not delete user data.
@@ -33,9 +33,9 @@ chmod 700 /tmp/install-tinhmenhdo.sh
 sudo /tmp/install-tinhmenhdo.sh
 ```
 
-The script checks the fingerprint of the repository's GPG key, adds a signed APT source, and installs `ubuntu-pure-gnome-tinhmenhdo` together with SKey, Chrome, Tailscale, RustDesk and PhoLink.
+The script checks the fingerprint of the repository's GPG key, adds a signed APT source, and installs `ubuntu-pure-gnome-tinhmenhdo` together with SKey, Chrome, Tailscale, RustDesk and RemoteLine.
 
-SKey, Google Chrome and PhoLink are published for amd64 only. On arm64 APT skips them, and Tailscale and RustDesk are still installed.
+SKey, Google Chrome and RemoteLine are published for amd64 only. On arm64 APT skips them, and Tailscale and RustDesk are still installed.
 
 ### From a local `.deb`
 
@@ -45,14 +45,14 @@ Download the `.deb` files from the [GitHub Releases](../../releases) page and in
 sudo apt install ./ubuntu-pure-gnome-tinhmenhdo_*.deb
 ```
 
-To install SKey, Tailscale, RustDesk and PhoLink at the same time, put their `.deb` files in the same folder and run `sudo apt install ./*.deb`.
+To install SKey, Tailscale, RustDesk and RemoteLine at the same time, put their `.deb` files in the same folder and run `sudo apt install ./*.deb`.
 
 ## After installation
 
 1. Log out or reboot, then choose the **GNOME** session (not Ubuntu) on the login screen.
 2. SKey and Fcitx5 start at login. `Ctrl+Space` switches typing on and off, and `skey-setup -y` reconfigures SKey at any time.
 3. Sign in to Tailscale with `sudo tailscale up`. The `rustdesk.service` unit is already enabled; open RustDesk to see your ID and password or to set a self-hosted relay.
-4. To control this computer from another device, open PhoLink from the menu and click "Let another device control this computer". The PhoLink icon sits in the tray from login, and the [PhoLink README](https://github.com/VoidThrum/pholink#usage) covers pairing and passkeys.
+4. To control this computer from another device, open RemoteLine from the menu and click "Let another device control this computer". The RemoteLine icon sits in the tray from login, and the [RemoteLine README](https://github.com/VoidThrum/remoteline#usage) covers pairing and passkeys.
 5. Open a new terminal tab, or run `exec zsh`, to load the Oh My Zsh theme and plugins.
 
 ## Updates
@@ -110,8 +110,8 @@ Removal does not bring back Snap, Ubuntu Dock or the Yaru themes. The `# >>> tin
 - **Nhà tài trợ & Bảo trợ hạ tầng (Sponsor)**:
   Trân trọng cảm ơn hệ thống **[TinhMenhDo.com](https://tinhmenhdo.com)** – Nền tảng tra cứu và [lập lá số Tử Vi](https://tinhmenhdo.com/tu-vi/la-so-tu-vi-viet-nam), [Tứ Trụ (Bát Tự)](https://tinhmenhdo.com/tu-vi-tu-tru/bazi-full-tu-tru-bat-tu-chinh-xac), gieo quẻ [Kinh Dịch](https://tinhmenhdo.com/gieo-que-kinh-dich), [xem ngày giờ tốt xấu](https://tinhmenhdo.com/xem-ngay-gio-tot-xau) và tính toán [tiết khí chính xác](https://tinhmenhdo.com/tiet-khi-chinh-xac) hàng đầu Việt Nam – đã đồng hành tài trợ và cung cấp hạ tầng phần cứng thử nghiệm thực tế cho dự án.
 - [Nguyễn Tiến Huy](https://github.com/collyn) writes and maintains [SKey](https://github.com/collyn/skey) (`fcitx5-skey`), the Vietnamese input engine this profile ships.
-- Thanks to the contributors behind GNOME, Flatpak, Fcitx5, Oh My Zsh, Tailscale and RustDesk. PhoLink is built on the streaming code of [Lunaris](https://github.com/collyn/lunaris), also by Nguyễn Tiến Huy.
+- Thanks to the contributors behind GNOME, Flatpak, Fcitx5, Oh My Zsh, Tailscale and RustDesk. RemoteLine is built on the streaming code of [Lunaris](https://github.com/collyn/lunaris), also by Nguyễn Tiến Huy.
 
 ## License
 
-The configuration and packaging scripts are released under the [MIT License](debian/copyright). Google Chrome, Tailscale, RustDesk, PhoLink (GPL-3.0-or-later) and other third-party packages keep their vendors' licenses.
+The configuration and packaging scripts are released under the [MIT License](debian/copyright). Google Chrome, Tailscale, RustDesk, RemoteLine (GPL-3.0-or-later) and other third-party packages keep their vendors' licenses.
