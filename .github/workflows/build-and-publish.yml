@@ -44,15 +44,16 @@ jobs:
           gh release download --repo collyn/skey --pattern 'fcitx5-skey_*_amd64.deb' \
             --dir artifacts --clobber
 
-      - name: Download PhoLink package
+      - name: Download RemoteLine package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download --repo VoidThrum/pholink \
-            --pattern 'pholink_*_amd64.deb' --pattern SHA256SUMS \
-            --dir pholink-download --clobber
-          (cd pholink-download && sha256sum --check --ignore-missing SHA256SUMS)
-          mv pholink-download/pholink_*_amd64.deb artifacts/
+          # Releases up to 0.9.14 name the package pholink (RemoteLine's old name).
+          gh release download --repo VoidThrum/remoteline \
+            --pattern 'remoteline_*_amd64.deb' --pattern 'pholink_*_amd64.deb' --pattern SHA256SUMS \
+            --dir remoteline-download --clobber
+          (cd remoteline-download && sha256sum --check --ignore-missing SHA256SUMS)
+          mv remoteline-download/*_amd64.deb artifacts/
 
       - name: Download Google Chrome package
         run: |

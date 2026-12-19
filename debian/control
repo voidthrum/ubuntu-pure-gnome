@@ -10,7 +10,7 @@ Homepage: https://github.com/VoidThrum/ubuntu-pure-gnome
 Package: ubuntu-pure-gnome-tinhmenhdo
 Architecture: all
 Depends: ${misc:Depends}, vanilla-gnome-desktop, gnome-session, gnome-software, gnome-software-plugin-flatpak, flatpak, adwaita-icon-theme, gnome-themes-extra, ubuntu-wallpapers, zsh, zsh-common, git, ca-certificates, zsh-autosuggestions, zsh-syntax-highlighting, dconf-cli, fcitx5, fcitx5-frontend-gtk3, fcitx5-frontend-gtk4, fcitx5-frontend-qt5, fcitx5-config-qt, im-config, p7zip-full, unzip, file-roller, fonts-noto-core, fonts-noto-cjk, fonts-noto-color-emoji, gnome-shell-extension-prefs
-Recommends: fcitx5-skey, google-chrome-stable, tailscale, rustdesk, pholink
+Recommends: fcitx5-skey, google-chrome-stable, tailscale, rustdesk, remoteline | pholink
 Conflicts: snapd, snapd-desktop-integration, snapd-xdg-open, boot-managed-by-snapd, gnome-software-plugin-snap, gnome-shell-extension-ubuntu-dock, yaru-theme-gnome-shell, yaru-theme-gtk, yaru-theme-icon, yaru-theme-sound, yaru-theme-unity
 Replaces: tinhmenhdo-ubuntu (<< 1.0.16)
 Breaks: tinhmenhdo-ubuntu (<< 1.0.16), snapd, snapd-desktop-integration, snapd-xdg-open, boot-managed-by-snapd, gnome-software-plugin-snap, gnome-shell-extension-ubuntu-dock, yaru-theme-gnome-shell, yaru-theme-gtk, yaru-theme-icon, yaru-theme-sound, yaru-theme-unity
@@ -26,7 +26,7 @@ Description: Ubuntu Pure GNOME (TinhMenhDo) desktop metapackage
  also installs archive tools, Noto fonts and the GNOME Extensions app,
  resets existing Ptyxis preferences once so the terminal drops Ubuntu's
  palette, and starts Fcitx5 at login. SKey, Google Chrome Stable,
- Tailscale, RustDesk and PhoLink are recommended where packages exist, and
+ Tailscale, RustDesk and RemoteLine are recommended where packages exist, and
  the Tailscale and RustDesk services are enabled at boot.
  .
  The package does not delete user data, does not call APT from its
